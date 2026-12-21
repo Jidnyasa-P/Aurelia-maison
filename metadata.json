@@ -1,0 +1,6 @@
+{
+  "name": "Aurelia & Co.",
+  "description": "Avant-garde fine jewellery maison featuring editorial light controls, an interactive 3x jeweller's loupe, asymmetric lookbook, and bespoke ring configurator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

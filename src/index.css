@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-alabaster: #FAF7F2;
+  --color-plum: #1E1624;
+  --color-lilac: #E6DFF0;
+  --color-gold: #C5A059;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #1E1624;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF7F2;
+    color: #1E1624;
+  }
+
+  ::selection {
+    background-color: #E6DFF0;
+    color: #1E1624;
+  }
+
+  /* Hide native cursor on desktop devices where custom magnetic cursor runs */
+  @media (pointer: fine) {
+    .aurelia-custom-cursor-active,
+    .aurelia-custom-cursor-active * {
+      cursor: none !important;
+    }
+  }
+}
+
+/* Custom hairline ambient light slider */
+.aurelia-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aurelia-slider::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(185, 134, 58, 0.75) 0%, rgba(197, 160, 89, 0.45) 50%, rgba(162, 148, 189, 0.75) 100%);
+}
+
+.aurelia-slider::-moz-range-track {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(185, 134, 58, 0.75) 0%, rgba(197, 160, 89, 0.45) 50%, rgba(162, 148, 189, 0.75) 100%);
+}
+
+.aurelia-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5.5px;
+  background-color: #FAF7F2;
+  border: 1px solid #C5A059;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 10px rgba(30, 22, 36, 0.14);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aurelia-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background-color: #FAF7F2;
+  border: 1px solid #C5A059;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 10px rgba(30, 22, 36, 0.14);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aurelia-slider:hover::-webkit-slider-thumb,
+.aurelia-slider:focus-visible::-webkit-slider-thumb {
+  transform: rotate(45deg) scale(1.2);
+  background-color: #C5A059;
+}
+
+.aurelia-slider:hover::-moz-range-thumb,
+.aurelia-slider:focus-visible::-moz-range-thumb {
+  transform: rotate(45deg) scale(1.2);
+  background-color: #C5A059;
+}
+
+/* Silk draw animation for loupe SVG hairline annotations */
+@keyframes drawHairline {
+  from {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-draw-hairline {
+  stroke-dasharray: 180;
+  animation: drawHairline 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 7s ease-in-out infinite;
+}
+
+@keyframes acousticWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.acoustic-bar-1 {
+  animation: acousticWave 1.6s ease-in-out infinite;
+}
+.acoustic-bar-2 {
+  animation: acousticWave 1.2s ease-in-out 0.25s infinite;
+}
+.acoustic-bar-3 {
+  animation: acousticWave 1.8s ease-in-out 0.5s infinite;
+}
+
+@keyframes toastFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastFade 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-draw-hairline,
+  .animate-subtle-float,
+  .acoustic-bar-1,
+  .acoustic-bar-2,
+  .acoustic-bar-3,
+  .animate-toast-in {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
